@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "VN-PARCEL-AMOUNT: Strict integer VND parser (0 decimals, ungrouped, unsigned, 0..100,000,000,000)",
+      "regional": true
+    },
+    "fobVndField": {
+      "kind": "field",
+      "basis": "FOB value in integer VND (0..100B)",
+      "regional": true
+    },
+    "freightVndField": {
+      "kind": "field",
+      "basis": "International freight in integer VND",
+      "regional": true
+    },
+    "importDutyRateField": {
+      "kind": "field",
+      "basis": "Import duty rate 0.00..150.00%",
+      "regional": true
+    },
+    "sctRateField": {
+      "kind": "field",
+      "basis": "SCT rate 0.00..150.00% (up to 2 decimals, unsigned)",
+      "regional": true
+    },
+    "expressValueThresholdBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 29(2) express CIF <= 1,000,000 VND cliff threshold",
+      "regional": true
+    },
+    "expressDutyThresholdBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 29(2) express rawDuty <= 100,000 VND (MTT) cliff threshold",
+      "regional": true
+    },
+    "generalValueThresholdBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 29(3) general import CIF <= 500,000 VND cliff threshold",
+      "regional": true
+    },
+    "generalDutyThresholdBoundary": {
+      "kind": "boundary",
+      "basis": "Art. 29(3) general import rawDuty <= 50,000 VND cliff threshold",
+      "regional": true
+    }
+  }
+}

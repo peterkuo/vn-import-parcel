@@ -1,0 +1,116 @@
+{
+  "amount": {
+    "digits": 0,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "1,000,000",
+      null
+    ],
+    "min": "0",
+    "max": "100000000000",
+    "extra": [
+      ["650000", 650000],
+      ["1000000", 1000000],
+      ["100000000000", 100000000000],
+      ["-1", null],
+      ["1000.5", null]
+    ],
+    "basis": "VN-PARCEL-AMOUNT: Strict integer VND parser (0 decimals, ungrouped, unsigned, 0..100,000,000,000)"
+  },
+  "fields": {
+    "fobVndField": {
+      "field": "fobVnd",
+      "outputId": "customsValueVnd",
+      "evaluationDate": "2026-06-15",
+      "valid": ["650000", 800000],
+      "cases": [
+        ["", null],
+        ["-1000", null],
+        ["650,000", null],
+        ["650000.5", null]
+      ],
+      "basis": "FOB value in integer VND (0..100B)"
+    },
+    "freightVndField": {
+      "field": "freightVnd",
+      "outputId": "customsValueVnd",
+      "evaluationDate": "2026-06-15",
+      "valid": ["150000", 800000],
+      "cases": [
+        ["", null],
+        ["-1", null],
+        ["150,000", null]
+      ],
+      "basis": "International freight in integer VND"
+    },
+    "importDutyRateField": {
+      "field": "importDutyRatePct",
+      "outputId": "rawImportDutyVnd",
+      "evaluationDate": "2026-06-15",
+      "valid": ["15.00", 120000],
+      "cases": [
+        ["", null],
+        ["-1.00", null],
+        ["150.01", null]
+      ],
+      "basis": "Import duty rate 0.00..150.00%"
+    },
+    "sctRateField": {
+      "field": "sctRatePct",
+      "outputId": "sctVnd",
+      "evaluationDate": "2026-06-15",
+      "valid": ["0.00", 0],
+      "cases": [
+        ["", null],
+        ["-5.00", null],
+        ["150.01", null],
+        ["12.345", null]
+      ],
+      "basis": "SCT rate 0.00..150.00% (up to 2 decimals, unsigned)"
+    }
+  },
+  "boundaries": {
+    "expressValueThresholdBoundary": {
+      "field": "fobVnd",
+      "outputId": "importDutyVnd",
+      "evaluationDate": "2026-06-15",
+      "before": [{ "shipmentType": "express_postal", "fobVnd": "999999", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "20.00" }, 0],
+      "at": [{ "shipmentType": "express_postal", "fobVnd": "1000000", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "20.00" }, 0],
+      "after": [{ "shipmentType": "express_postal", "fobVnd": "1000001", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "20.00" }, 200000],
+      "basis": "Art. 29(2) express CIF <= 1,000,000 VND cliff threshold"
+    },
+    "expressDutyThresholdBoundary": {
+      "field": "fobVnd",
+      "outputId": "importDutyVnd",
+      "evaluationDate": "2026-06-15",
+      "before": [{ "shipmentType": "express_postal", "fobVnd": "1999980", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "5.00" }, 0],
+      "at": [{ "shipmentType": "express_postal", "fobVnd": "2000000", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "5.00" }, 0],
+      "after": [{ "shipmentType": "express_postal", "fobVnd": "2000020", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "5.00" }, 100001],
+      "basis": "Art. 29(2) express rawDuty <= 100,000 VND (MTT) cliff threshold"
+    },
+    "generalValueThresholdBoundary": {
+      "field": "fobVnd",
+      "outputId": "importDutyVnd",
+      "evaluationDate": "2026-06-15",
+      "before": [{ "shipmentType": "general_import", "fobVnd": "499999", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "20.00" }, 0],
+      "at": [{ "shipmentType": "general_import", "fobVnd": "500000", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "20.00" }, 0],
+      "after": [{ "shipmentType": "general_import", "fobVnd": "500001", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "20.00" }, 100000],
+      "basis": "Art. 29(3) general import CIF <= 500,000 VND cliff threshold"
+    },
+    "generalDutyThresholdBoundary": {
+      "field": "fobVnd",
+      "outputId": "importDutyVnd",
+      "evaluationDate": "2026-06-15",
+      "before": [{ "shipmentType": "general_import", "fobVnd": "999980", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "5.00" }, 0],
+      "at": [{ "shipmentType": "general_import", "fobVnd": "1000000", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "5.00" }, 0],
+      "after": [{ "shipmentType": "general_import", "fobVnd": "1000020", "freightVnd": "0", "insuranceVnd": "0", "importDutyRatePct": "5.00" }, 50001],
+      "basis": "Art. 29(3) general import rawDuty <= 50,000 VND cliff threshold"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "越南 2026 跨境快遞／郵政與一般進口包裹關稅（06/VBHN-BTC Art. 29(2)/(3) 免稅門檻）、特別消費稅（Law 66/2025/QH15）、增值稅（Decision 01/2025/QĐ-TTg 廢除 100 萬越盾免 VAT、Decree 174/2025/NĐ-CP 8% 減稅）與海關申報費（Circular 86/2025/TT-BTC）之越英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vn-import-parcel-2026",
+      "name": "輸入申報方式（快遞／郵政或一般進口）、FOB／運費／保費、進口關稅率、特別消費稅率與 VAT 稅別，即時試算免關稅判定、三層疊加稅額、海關費與總落地成本並匯出 CSV／A4",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見預估政府稅費總額、總落地成本與四項關鍵指標",
+          "fallback": "保留完整數值輸入、四組預設情境與純文字複製區",
+          "reason": "跨境網購與收件人收到海關／快遞通知後於手機快速核對稅費"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對海關完稅價格 CIF、Art. 29 免稅門檻與三層疊加稅額"
+        }
+      ]
+    }
+  ]
+}

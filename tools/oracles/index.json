@@ -1,0 +1,1370 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "vn-import-parcel",
+  "cases": [
+    {
+      "id": "vn-01-express-800k-duty-exempt-vat-8pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DECISION-01-2025",
+        "VBHN-06-BTC-ART29-2",
+        "CIRCULAR-29-2025",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Express CIF 800,000 VND (<= 1M -> Art. 29(2) MTG duty exempt, saved 120,000); 8% VAT = 64,000; Circular 86 fee = 10,000; totalGov = 74,000; landed = 874,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "650000",
+        "freightVnd": "150000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "15.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "800000",
+        "rawImportDutyVnd": "120000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "importDutySavedVnd": "120000",
+        "sctVnd": "0",
+        "vatVnd": "64000",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "64000",
+        "totalGovernmentChargesVnd": "74000",
+        "totalLandedCostVnd": "874000"
+      }
+    },
+    {
+      "id": "vn-02-express-1m-exact-boundary-duty-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DECISION-01-2025",
+        "VBHN-06-BTC-ART29-2",
+        "CIRCULAR-29-2025",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Express exact CIF 1,000,000 VND boundary -> Art. 29(2) MTG duty exempt (saved 200,000); 8% VAT = 80,000; fee = 10,000; totalGov = 90,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "850000",
+        "freightVnd": "150000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1000000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "importDutySavedVnd": "200000",
+        "vatVnd": "80000",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "90000",
+        "totalLandedCostVnd": "1090000"
+      }
+    },
+    {
+      "id": "vn-03-express-1000001-cliff-full-duty",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-2",
+        "LAW-48-2024-VAT",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Express cliff CIF 1,000,001 @ 20% -> rawDuty = roundHalfUp(200,000.2) = 200,000 (>100k); full duty applies; vatBase = 1,200,001; vat = roundHalfUp(96,000.08) = 96,000; totalGov = 306,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "1000001",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1000001",
+        "importDutyExempt": false,
+        "importDutyVnd": "200000",
+        "vatTaxableBaseVnd": "1200001",
+        "vatVnd": "96000",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "296000",
+        "totalGovernmentChargesVnd": "306000",
+        "totalLandedCostVnd": "1306001"
+      }
+    },
+    {
+      "id": "vn-04-express-2m-5pct-mtt-100k-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-2",
+        "CIRCULAR-29-2025",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Express CIF 2,000,000 @ 5% -> rawDuty = 100,000 <= 100,000 (Art. 29(2) MTT exempt, saved 100,000); 8% VAT = 160,000; fee = 10,000; totalGov = 170,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "1800000",
+        "freightVnd": "200000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "2000000",
+        "rawImportDutyVnd": "100000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "importDutySavedVnd": "100000",
+        "vatVnd": "160000",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "170000",
+        "totalLandedCostVnd": "2170000"
+      }
+    },
+    {
+      "id": "vn-05-express-laptop-25m-0duty-8vat",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RES-204-2025",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Laptop/IT hardware CIF 25,000,000, 0% duty, 8% reduced VAT = 2,000,000, fee = 10,000 -> totalGov = 2,010,000; landed = 27,010,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "24000000",
+        "freightVnd": "800000",
+        "insuranceVnd": "200000",
+        "importDutyRatePct": "0.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "25000000",
+        "importDutyVnd": "0",
+        "sctVnd": "0",
+        "vatVnd": "2000000",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "2000000",
+        "totalGovernmentChargesVnd": "2010000",
+        "totalLandedCostVnd": "27010000"
+      }
+    },
+    {
+      "id": "vn-06-express-apparel-5m-20duty-8vat",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-48-2024-VAT",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6: Apparel CIF 5,000,000, 20% duty = 1,000,000, vatBase = 6,000,000, 8% VAT = 480,000, fee = 10,000 -> totalGov = 1,490,000; landed = 6,490,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "4500000",
+        "freightVnd": "500000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "5000000",
+        "importDutyExempt": false,
+        "importDutyVnd": "1000000",
+        "vatTaxableBaseVnd": "6000000",
+        "vatVnd": "480000",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "1480000",
+        "totalGovernmentChargesVnd": "1490000",
+        "totalLandedCostVnd": "6490000"
+      }
+    },
+    {
+      "id": "vn-07-express-spirits-4m-45duty-65sct-10vat",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-66-2025-SCT",
+        "VBHN-111-VPQH",
+        "DECREE-174-2025-ART1-1B",
+        "LAW-48-2024-VAT",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7: Spirits >=20 deg CIF 4,000,000, 45% duty = 1,800,000, sctBase = 5,800,000, 65% SCT = 3,770,000, vatBase = 9,570,000, 10% VAT = 957,000, fee = 10,000 -> totalGov = 6,537,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "3600000",
+        "freightVnd": "400000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "45.00",
+        "sctRatePct": "65.00",
+        "vatCategory": "standard_10"
+      },
+      "expected": {
+        "customsValueVnd": "4000000",
+        "importDutyExempt": false,
+        "importDutyVnd": "1800000",
+        "sctTaxableBaseVnd": "5800000",
+        "sctVnd": "3770000",
+        "vatTaxableBaseVnd": "9570000",
+        "vatVnd": "957000",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "6527000",
+        "totalGovernmentChargesVnd": "6537000",
+        "totalLandedCostVnd": "10537000"
+      }
+    },
+    {
+      "id": "vn-08-express-medical-3m-5vat",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-48-2024-VAT-ART9-2",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 8: Essential medical device CIF 3,000,000, 0% duty, 5% VAT = 150,000, fee = 10,000 -> totalGov = 160,000; landed = 3,160,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "2700000",
+        "freightVnd": "300000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "0.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "essential_5"
+      },
+      "expected": {
+        "customsValueVnd": "3000000",
+        "importDutyVnd": "0",
+        "vatRateBps": "500",
+        "vatVnd": "150000",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "160000",
+        "totalLandedCostVnd": "3160000"
+      }
+    },
+    {
+      "id": "vn-09-general-777775-halfup-10duty-10vat",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "LAW-48-2024-VAT",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9: General import CIF 777,775 (>500k), 10% duty = roundHalfUp(77,777.5) = 77,778 (>50k), vatBase = 855,553, 10% VAT = roundHalfUp(85,555.3) = 85,555, fee = 20,000 -> totalGov = 183,333"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "777775",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "10.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "standard_10"
+      },
+      "expected": {
+        "customsValueVnd": "777775",
+        "importDutyExempt": false,
+        "importDutyVnd": "77778",
+        "vatTaxableBaseVnd": "855553",
+        "vatVnd": "85555",
+        "customsFeeVnd": "20000",
+        "totalTaxesVnd": "163333",
+        "totalGovernmentChargesVnd": "183333",
+        "totalLandedCostVnd": "961108"
+      }
+    },
+    {
+      "id": "vn-10-general-400k-20duty-art29-3-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 10 (Codex R0 P0-01): General import CIF 400,000 (<=500k) @ 20% -> Art. 29(3) exempt (saved 80,000); 8% VAT = 32,000; fee = 20,000; totalGov = 52,000"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "400000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "400000",
+        "rawImportDutyVnd": "80000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "importDutySavedVnd": "80000",
+        "vatVnd": "32000",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "52000",
+        "totalLandedCostVnd": "452000"
+      }
+    },
+    {
+      "id": "vn-11-general-500k-exact-boundary-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 11: General import exact CIF 500,000 @ 20% -> Art. 29(3) exempt (saved 100,000); 8% VAT = 40,000; fee = 20,000; totalGov = 60,000"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "500000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "500000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "importDutySavedVnd": "100000",
+        "vatVnd": "40000",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "60000",
+        "totalLandedCostVnd": "560000"
+      }
+    },
+    {
+      "id": "vn-12-general-1m-5pct-50k-duty-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 12: General import CIF 1,000,000 @ 5% -> rawDuty = 50,000 <= 50,000 -> Art. 29(3) exempt (saved 50,000); 8% VAT = 80,000; fee = 20,000; totalGov = 100,000"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "1000000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1000000",
+        "rawImportDutyVnd": "50000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "importDutySavedVnd": "50000",
+        "vatVnd": "80000",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "100000",
+        "totalLandedCostVnd": "1100000"
+      }
+    },
+    {
+      "id": "vn-13-general-1000020-5pct-50001-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 13: General import CIF 1,000,020 @ 5% -> rawDuty = 50,001 > 50,000 -> taxable; vatBase = 1,050,021; vat = roundHalfUp(84,001.68) = 84,002; fee = 20,000; totalGov = 154,003"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "1000020",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1000020",
+        "importDutyExempt": false,
+        "importDutyVnd": "50001",
+        "vatTaxableBaseVnd": "1050021",
+        "vatVnd": "84002",
+        "customsFeeVnd": "20000",
+        "totalTaxesVnd": "134003",
+        "totalGovernmentChargesVnd": "154003",
+        "totalLandedCostVnd": "1154023"
+      }
+    },
+    {
+      "id": "vn-14-express-2000020-5pct-100001-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-2",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 14a: Express CIF 2,000,020 @ 5% -> rawDuty = 100,001 > 100,000 -> taxable; vatBase = 2,100,021; vat = roundHalfUp(168,001.68) = 168,002; fee = 10,000; totalGov = 278,003"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "2000020",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "2000020",
+        "importDutyExempt": false,
+        "importDutyVnd": "100001",
+        "vatTaxableBaseVnd": "2100021",
+        "vatVnd": "168002",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "268003",
+        "totalGovernmentChargesVnd": "278003",
+        "totalLandedCostVnd": "2278023"
+      }
+    },
+    {
+      "id": "vn-15-express-2000009-5pct-halfup-100k-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-2",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 14b: Express CIF 2,000,009 @ 5% -> rawDuty = roundHalfUp(100,000.45) = 100,000 <= 100,000 -> exempt under estimator rounding-before-threshold; vat = roundHalfUp(160,000.72) = 160,001; totalGov = 170,001"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "2000009",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "2000009",
+        "rawImportDutyVnd": "100000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "importDutySavedVnd": "100000",
+        "vatVnd": "160001",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "170001",
+        "totalLandedCostVnd": "2170010"
+      }
+    },
+    {
+      "id": "vn-16-express-art5-non-taxable-vat-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-48-2024-VAT-ART5",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 15: Art. 5 VAT non-taxable import CIF 1,500,000, 0% duty -> vat = 0, fee = 10,000 -> totalGov = 10,000; landed = 1,510,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "1500000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "0.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "non_taxable_art5"
+      },
+      "expected": {
+        "customsValueVnd": "1500000",
+        "vatRateBps": "0",
+        "vatVnd": "0",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "0",
+        "totalGovernmentChargesVnd": "10000",
+        "totalLandedCostVnd": "1510000"
+      }
+    },
+    {
+      "id": "vn-17-express-1vnd-minimal-parcel",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DECISION-01-2025",
+        "VBHN-06-BTC-ART29-2",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 16: Minimal 1 VND express parcel -> legally VAT-taxable, roundHalfUp(0.08) = 0 VND payable; fee = 10,000; landed = 10,001"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "1",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "vatVnd": "0",
+        "customsFeeVnd": "10000",
+        "totalTaxesVnd": "0",
+        "totalGovernmentChargesVnd": "10000",
+        "totalLandedCostVnd": "10001"
+      }
+    },
+    {
+      "id": "vn-18-general-500001-20duty-cliff-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "General import cliff CIF 500,001 @ 20% -> rawDuty = roundHalfUp(100,000.2) = 100,000 (>50k) -> taxable; vat = roundHalfUp(48,000.08) = 48,000; fee = 20,000; totalGov = 168,000"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "500001",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "500001",
+        "importDutyExempt": false,
+        "importDutyVnd": "100000",
+        "vatVnd": "48000",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "168000",
+        "totalLandedCostVnd": "668001"
+      }
+    },
+    {
+      "id": "vn-19-express-2000010-5pct-halfup-100001-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-2",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "Express CIF 2,000,010 @ 5% -> rawDuty = roundHalfUp(100,000.5) = 100,001 (>100k) -> taxable; vatBase = 2,100,011; vat = roundHalfUp(168,000.88) = 168,001; totalGov = 278,002"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "2000010",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "2000010",
+        "importDutyExempt": false,
+        "importDutyVnd": "100001",
+        "vatVnd": "168001",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "278002",
+        "totalLandedCostVnd": "2278012"
+      }
+    },
+    {
+      "id": "vn-20-general-1000009-5pct-halfup-50k-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "General import CIF 1,000,009 @ 5% -> rawDuty = roundHalfUp(50,000.45) = 50,000 <= 50,000 -> exempt; vat = roundHalfUp(80,000.72) = 80,001; fee = 20,000; totalGov = 100,001"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "1000009",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1000009",
+        "rawImportDutyVnd": "50000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "vatVnd": "80001",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "100001",
+        "totalLandedCostVnd": "1100010"
+      }
+    },
+    {
+      "id": "vn-21-general-1000010-5pct-halfup-50001-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "General import CIF 1,000,010 @ 5% -> rawDuty = roundHalfUp(50,000.5) = 50,001 (>50k) -> taxable; vatBase = 1,050,011; vat = roundHalfUp(84,000.88) = 84,001; fee = 20,000; totalGov = 154,002"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "1000010",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "5.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1000010",
+        "importDutyExempt": false,
+        "importDutyVnd": "50001",
+        "vatVnd": "84001",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "154002",
+        "totalLandedCostVnd": "1154012"
+      }
+    },
+    {
+      "id": "vn-22-express-10pct-excluded-telecom-metal",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DECREE-174-2025-ART1-1A",
+        "LAW-48-2024-VAT",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "Appendix I excluded goods CIF 5,000,000, 10% duty = 500,000, 10% standard VAT = 550,000, fee = 10,000 -> totalGov = 1,060,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "5000000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "10.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "standard_10"
+      },
+      "expected": {
+        "customsValueVnd": "5000000",
+        "importDutyVnd": "500000",
+        "vatVnd": "550000",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "1060000",
+        "totalLandedCostVnd": "6060000"
+      }
+    },
+    {
+      "id": "vn-23-general-spirits-under-20deg-35sct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-66-2025-SCT",
+        "VBHN-111-VPQH",
+        "DECREE-174-2025-ART1-1B",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "General import alcohol <20 deg CIF 2,000,000, 45% duty = 900,000, 35% SCT on 2,900,000 = 1,015,000, 10% VAT on 3,915,000 = 391,500, fee = 20,000 -> totalGov = 2,326,500"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "2000000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "45.00",
+        "sctRatePct": "35.00",
+        "vatCategory": "standard_10"
+      },
+      "expected": {
+        "customsValueVnd": "2000000",
+        "importDutyVnd": "900000",
+        "sctVnd": "1015000",
+        "vatVnd": "391500",
+        "customsFeeVnd": "20000",
+        "totalTaxesVnd": "2306500",
+        "totalGovernmentChargesVnd": "2326500",
+        "totalLandedCostVnd": "4326500"
+      }
+    },
+    {
+      "id": "vn-24-express-fractional-duty-rate-12-50pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-48-2024-VAT",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "Express fractional FTA duty 12.50% on CIF 3,000,000 -> duty = 375,000, vatBase = 3,375,000, 8% VAT = 270,000, fee = 10,000 -> totalGov = 655,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "3000000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "12.50",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "3000000",
+        "importDutyVnd": "375000",
+        "vatVnd": "270000",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "655000",
+        "totalLandedCostVnd": "3655000"
+      }
+    },
+    {
+      "id": "vn-25-general-freight-and-insurance-cif",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CIRCULAR-39-2015",
+        "VBHN-06-BTC-ART29-3",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "General import CIF = 1,000,000 + 200,000 + 50,000 = 1,250,000 @ 10% duty = 125,000, 8% VAT = 110,000, fee = 20,000 -> totalGov = 255,000"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "1000000",
+        "freightVnd": "200000",
+        "insuranceVnd": "50000",
+        "importDutyRatePct": "10.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "1250000",
+        "importDutyVnd": "125000",
+        "vatVnd": "110000",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "255000",
+        "totalLandedCostVnd": "1505000"
+      }
+    },
+    {
+      "id": "vn-26-express-high-value-luxury-100m",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-48-2024-VAT",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "High-value express parcel CIF 100,000,000, 20% duty = 20,000,000, 10% VAT = 12,000,000, fee = 10,000 -> totalGov = 32,010,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "95000000",
+        "freightVnd": "4000000",
+        "insuranceVnd": "1000000",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "standard_10"
+      },
+      "expected": {
+        "customsValueVnd": "100000000",
+        "importDutyVnd": "20000000",
+        "vatVnd": "12000000",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "32010000",
+        "totalLandedCostVnd": "132010000"
+      }
+    },
+    {
+      "id": "vn-27-general-essential-5pct-with-10duty",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-48-2024-VAT-ART9-2",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "General import essential goods CIF 2,000,000, 10% duty = 200,000, 5% VAT on 2,200,000 = 110,000, fee = 20,000 -> totalGov = 330,000"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "2000000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "10.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "essential_5"
+      },
+      "expected": {
+        "customsValueVnd": "2000000",
+        "importDutyVnd": "200000",
+        "vatVnd": "110000",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "330000",
+        "totalLandedCostVnd": "2330000"
+      }
+    },
+    {
+      "id": "vn-28-general-art5-non-taxable-with-duty",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LAW-48-2024-VAT-ART5",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "General import Art. 5 non-taxable VAT CIF 2,000,000, 10% duty = 200,000, 0% VAT = 0, fee = 20,000 -> totalGov = 220,000"
+      ],
+      "input": {
+        "shipmentType": "general_import",
+        "fobVnd": "2000000",
+        "freightVnd": "0",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "10.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "non_taxable_art5"
+      },
+      "expected": {
+        "customsValueVnd": "2000000",
+        "importDutyVnd": "200000",
+        "vatVnd": "0",
+        "customsFeeVnd": "20000",
+        "totalGovernmentChargesVnd": "220000",
+        "totalLandedCostVnd": "2220000"
+      }
+    },
+    {
+      "id": "vn-29-express-zero-fob-positive-freight",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CIRCULAR-39-2015",
+        "VBHN-06-BTC-ART29-2",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "Express FOB 0 + Freight 500,000 -> CIF 500,000 > 0, duty exempt, 8% VAT = 40,000, fee = 10,000 -> totalGov = 50,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "0",
+        "freightVnd": "500000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "10.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "customsValueVnd": "500000",
+        "importDutyExempt": true,
+        "importDutyVnd": "0",
+        "vatVnd": "40000",
+        "customsFeeVnd": "10000",
+        "totalGovernmentChargesVnd": "50000",
+        "totalLandedCostVnd": "550000"
+      }
+    },
+    {
+      "id": "vn-30-jan1-2026-window-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "DECISION-01-2025",
+        "DECREE-174-2025",
+        "LAW-66-2025-SCT"
+      ],
+      "derivation": [
+        "2026 statutory window start (2026-01-01): Express CIF 800,000 -> totalGov = 74,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "650000",
+        "freightVnd": "150000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "15.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "totalGovernmentChargesVnd": "74000",
+        "totalLandedCostVnd": "874000"
+      }
+    },
+    {
+      "id": "vn-31-jul1-2026-law108-transition",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "LAW-108-2025",
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "2026-07-01 Law 108/2025/QH15 transition date: Express apparel CIF 5,000,000 @ 20% duty + 8% VAT -> totalGov = 1,490,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "4500000",
+        "freightVnd": "500000",
+        "insuranceVnd": "0",
+        "importDutyRatePct": "20.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "totalGovernmentChargesVnd": "1490000",
+        "totalLandedCostVnd": "6490000"
+      }
+    },
+    {
+      "id": "vn-32-dec31-2026-window-end",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "vn-import-parcel-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "DECREE-174-2025",
+        "CIRCULAR-86-2025"
+      ],
+      "derivation": [
+        "2026-12-31 final day of 8% VAT reduction window: Laptop CIF 25,000,000 -> totalGov = 2,010,000"
+      ],
+      "input": {
+        "shipmentType": "express_postal",
+        "fobVnd": "24000000",
+        "freightVnd": "800000",
+        "insuranceVnd": "200000",
+        "importDutyRatePct": "0.00",
+        "sctRatePct": "0.00",
+        "vatCategory": "reduced_8"
+      },
+      "expected": {
+        "totalGovernmentChargesVnd": "2010000",
+        "totalLandedCostVnd": "27010000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000,000",
+        null
+      ],
+      "min": "0",
+      "max": "100000000000",
+      "extra": [
+        [
+          "650000",
+          650000
+        ],
+        [
+          "1000000",
+          1000000
+        ],
+        [
+          "100000000000",
+          100000000000
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "1000.5",
+          null
+        ]
+      ],
+      "basis": "VN-PARCEL-AMOUNT: Strict integer VND parser (0 decimals, ungrouped, unsigned, 0..100,000,000,000)"
+    },
+    "fields": {
+      "fobVndField": {
+        "field": "fobVnd",
+        "outputId": "customsValueVnd",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "650000",
+          800000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1000",
+            null
+          ],
+          [
+            "650,000",
+            null
+          ],
+          [
+            "650000.5",
+            null
+          ]
+        ],
+        "basis": "FOB value in integer VND (0..100B)"
+      },
+      "freightVndField": {
+        "field": "freightVnd",
+        "outputId": "customsValueVnd",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "150000",
+          800000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "150,000",
+            null
+          ]
+        ],
+        "basis": "International freight in integer VND"
+      },
+      "importDutyRateField": {
+        "field": "importDutyRatePct",
+        "outputId": "rawImportDutyVnd",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "15.00",
+          120000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "150.01",
+            null
+          ]
+        ],
+        "basis": "Import duty rate 0.00..150.00%"
+      },
+      "sctRateField": {
+        "field": "sctRatePct",
+        "outputId": "sctVnd",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0.00",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "150.01",
+            null
+          ],
+          [
+            "12.345",
+            null
+          ]
+        ],
+        "basis": "SCT rate 0.00..150.00% (up to 2 decimals, unsigned)"
+      }
+    },
+    "boundaries": {
+      "expressValueThresholdBoundary": {
+        "field": "fobVnd",
+        "outputId": "importDutyVnd",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "shipmentType": "express_postal",
+            "fobVnd": "999999",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "20.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "shipmentType": "express_postal",
+            "fobVnd": "1000000",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "20.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "shipmentType": "express_postal",
+            "fobVnd": "1000001",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "20.00"
+          },
+          200000
+        ],
+        "basis": "Art. 29(2) express CIF <= 1,000,000 VND cliff threshold"
+      },
+      "expressDutyThresholdBoundary": {
+        "field": "fobVnd",
+        "outputId": "importDutyVnd",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "shipmentType": "express_postal",
+            "fobVnd": "1999980",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "5.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "shipmentType": "express_postal",
+            "fobVnd": "2000000",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "5.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "shipmentType": "express_postal",
+            "fobVnd": "2000020",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "5.00"
+          },
+          100001
+        ],
+        "basis": "Art. 29(2) express rawDuty <= 100,000 VND (MTT) cliff threshold"
+      },
+      "generalValueThresholdBoundary": {
+        "field": "fobVnd",
+        "outputId": "importDutyVnd",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "shipmentType": "general_import",
+            "fobVnd": "499999",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "20.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "shipmentType": "general_import",
+            "fobVnd": "500000",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "20.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "shipmentType": "general_import",
+            "fobVnd": "500001",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "20.00"
+          },
+          100000
+        ],
+        "basis": "Art. 29(3) general import CIF <= 500,000 VND cliff threshold"
+      },
+      "generalDutyThresholdBoundary": {
+        "field": "fobVnd",
+        "outputId": "importDutyVnd",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "shipmentType": "general_import",
+            "fobVnd": "999980",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "5.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "shipmentType": "general_import",
+            "fobVnd": "1000000",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "5.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "shipmentType": "general_import",
+            "fobVnd": "1000020",
+            "freightVnd": "0",
+            "insuranceVnd": "0",
+            "importDutyRatePct": "5.00"
+          },
+          50001
+        ],
+        "basis": "Art. 29(3) general import rawDuty <= 50,000 VND cliff threshold"
+      }
+    }
+  }
+}

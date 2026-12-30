@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi" data-region="VN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta name="description" content="Vietnam 2026 Cross-Border Parcel Import Duty, SCT, 8%/10%/5% VAT &amp; Circular 86/2025 Customs Fee Calculator (Decision 01/2025/QĐ-TTg, 06/VBHN-BTC Art. 29) — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tính Thuế Nhập Khẩu &amp; GTGT Bưu Gửi Việt Nam (2026)">
+  <meta property="og:description" content="Exact BigInt VND calculator for 2026 Vietnam express/postal &amp; general-import duty exemptions (Art. 29), SCT, 8%/10%/5%/Art.5 VAT, and customs declaration fees.">
+  <title>Thuế Nhập Khẩu &amp; GTGT Bưu Gửi Việt Nam (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="VN">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg>
+          <strong id="appTitle" data-text="appTitle">Thuế Nhập Khẩu &amp; GTGT Bưu Gửi VN</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">VN · 2026 Hải quan + GTGT</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Chuyển sang tiếng Anh" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Hoàn tác" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Làm lại" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Chia sẻ liên kết ứng dụng" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Trợ giúp và cài đặt" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Lưu ý: Kỳ áp dụng giảm thuế GTGT 8% (Nghị định 174/2025) kết thúc ngày 31/12/2026 và Nghị định 417/2026 dự kiến có hiệu lực từ 01/03/2027. Vui lòng kiểm tra văn bản hiện hành.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Không thể đọc dữ liệu đã lưu hoặc dữ liệu thuộc phiên bản mới hơn. Đang dùng giá trị mặc định.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Đặt lại lưu trữ</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Đã xảy ra lỗi ngoài ý muốn. Hãy đặt lại hoặc tải lại trang.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Đặt lại</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Các mục máy tính" data-aria-label="ariaMobileTabs">
+      <button id="tabResult" type="button" role="tab" aria-selected="true" aria-controls="panelResult" tabindex="0" class="tab-btn is-active" data-tab="result" data-text="tabResult">Kết quả</button>
+      <button id="tabInput" type="button" role="tab" aria-selected="false" aria-controls="panelInput" tabindex="-1" class="tab-btn" data-tab="input" data-text="tabInput">Nhập liệu</button>
+      <button id="tabDetail" type="button" role="tab" aria-selected="false" aria-controls="panelDetail" tabindex="-1" class="tab-btn" data-tab="detail" data-text="tabDetail">Chi tiết</button>
+    </nav>
+
+    <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabResult" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Tổng Thuế &amp; Phí Hải Quan (2026)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Miễn thuế NK (Đ.29.2) · Vẫn tính GTGT</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">74.000 ₫</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Thuế suất thực tế 8,00% trên CIF · Tổng nhận hàng 874.000 ₫</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCifLabel">Trị giá CIF</span>
+            <div class="bar-track"><span id="barCifFill" class="bar-fill"></span></div>
+            <strong id="barCifVal" class="bar-val num" dir="ltr">800.000 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDutyLabel">Thuế nhập khẩu</span>
+            <div class="bar-track"><span id="barDutyFill" class="bar-fill is-info"></span></div>
+            <strong id="barDutyVal" class="bar-val num" dir="ltr">0 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barSctLabel">Thuế TTĐB</span>
+            <div class="bar-track"><span id="barSctFill" class="bar-fill is-warn"></span></div>
+            <strong id="barSctVal" class="bar-val num" dir="ltr">0 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barVatLabel">Thuế GTGT + Phí</span>
+            <div class="bar-track"><span id="barVatFill" class="bar-fill is-winner"></span></div>
+            <strong id="barVatVal" class="bar-val num accent-text" dir="ltr">74.000 ₫</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiLandedLabel">Tổng chi phí nhận hàng</span>
+            <strong id="landedOut" class="num" dir="ltr">874.000 ₫</strong>
+            <small id="landedSub" class="cell-sub num" dir="ltr">CIF: 800.000 ₫</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDutyLabel">Thuế nhập khẩu (NK)</span>
+            <strong id="dutyOut" class="num accent-text" dir="ltr">0 ₫</strong>
+            <small id="dutySub" class="cell-sub num" dir="ltr">Miễn Đ.29: 120.000 ₫</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiVatLabel">Thuế GTGT (VAT)</span>
+            <strong id="vatOut" class="num" dir="ltr">64.000 ₫</strong>
+            <small id="vatSub" class="cell-sub num" dir="ltr">8,00% × 800.000 ₫</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiFeeLabel">Phí hải quan (TT 86)</span>
+            <strong id="feeOut" class="num" dir="ltr">10.000 ₫</strong>
+            <small id="feeSub" class="cell-sub num" dir="ltr">TTĐB: 0 ₫</small>
+          </div>
+        </div>
+
+        <div id="panelDetail" class="compare-box" role="tabpanel" aria-labelledby="tabDetail" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Chi tiết tính thuế chồng tầng 2026</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Quy tắc áp dụng</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowCifLabel">Trị giá tính thuế hải quan (CIF)</td>
+                <td id="rowCifOut" class="num" dir="ltr">800.000 ₫</td>
+              </tr>
+              <tr>
+                <td data-text="rowRawDutyLabel">Thuế NK tạm tính / Miễn theo Đ.29</td>
+                <td id="rowRawDutyOut" class="num" dir="ltr">120.000 ₫ (Miễn)</td>
+              </tr>
+              <tr>
+                <td data-text="rowSctBaseLabel">Giá tính thuế TTĐB (CIF + NK)</td>
+                <td id="rowSctBaseOut" class="num" dir="ltr">800.000 ₫</td>
+              </tr>
+              <tr>
+                <td data-text="rowSctLabel">Thuế tiêu thụ đặc biệt (TTĐB)</td>
+                <td id="rowSctOut" class="num" dir="ltr">0 ₫</td>
+              </tr>
+              <tr>
+                <td data-text="rowVatBaseLabel">Giá tính thuế GTGT (CIF + NK + TTĐB)</td>
+                <td id="rowVatBaseOut" class="num" dir="ltr">800.000 ₫</td>
+              </tr>
+              <tr>
+                <td data-text="rowFeeLabel">Phí hải quan theo tờ khai (TT 86/2025)</td>
+                <td id="rowFeeOut" class="num" dir="ltr">10.000 ₫</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Sao chép tóm tắt</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Xuất CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">In A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Chia sẻ</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Kèm dữ liệu</button>
+        </div>
+      </section>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabInput" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Thông tin bưu gửi &amp; thuế suất 2026</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Đặt lại</button>
+        </div>
+        <p id="inputValidationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="preset-row" role="group" aria-label="Tình huống mẫu" data-aria-label="ariaPresets">
+          <button id="presetLowValueBtn" type="button" class="chip-btn is-active" data-text="presetLowValue">Bưu gửi 800k (Miễn NK)</button>
+          <button id="presetLaptopBtn" type="button" class="chip-btn" data-text="presetLaptop">Laptop 25 triệu (8%)</button>
+          <button id="presetApparelBtn" type="button" class="chip-btn" data-text="presetApparel">Quần áo 5 triệu (20%)</button>
+          <button id="presetSpiritsBtn" type="button" class="chip-btn" data-text="presetSpirits">Rượu ≥20° (TTĐB 65%)</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="shipmentTypeLabel">Loại hình tờ khai</span>
+            <select id="shipmentTypeIn">
+              <option value="express_postal" data-text="optExpressPostal">Chuyển phát nhanh / Bưu chính (Đ.29.2 · Phí 10.000 ₫)</option>
+              <option value="general_import" data-text="optGeneralImport">Nhập khẩu thông thường (Đ.29.3 · Phí 20.000 ₫)</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span data-text="fobLabel">Giá hàng hóa FOB (VND)</span>
+            <input id="fobVndIn" type="text" inputmode="numeric" autocomplete="off" value="650000">
+          </label>
+          <label class="field">
+            <span data-text="freightLabel">Cước vận chuyển quốc tế (VND)</span>
+            <input id="freightVndIn" type="text" inputmode="numeric" autocomplete="off" value="150000">
+          </label>
+          <label class="field">
+            <span data-text="insuranceLabel">Phí bảo hiểm quốc tế (VND)</span>
+            <input id="insuranceVndIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+          </label>
+          <label class="field">
+            <span data-text="dutyRateLabel">Thuế suất nhập khẩu MFN/FTA (%)</span>
+            <input id="importDutyRateIn" type="text" inputmode="decimal" autocomplete="off" value="15.00">
+          </label>
+          <label class="field">
+            <span data-text="sctRateLabel">Thuế suất TTĐB (%)</span>
+            <input id="sctRateIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+          </label>
+          <label class="field span-2">
+            <span data-text="vatCategoryLabel">Mức thuế suất GTGT 2026</span>
+            <select id="vatCategoryIn">
+              <option value="reduced_8" data-text="optVat8">8% — Giảm thuế GTGT 2026 (NĐ 174/2025, gồm CNTT/điện tử đủ ĐK)</option>
+              <option value="standard_10" data-text="optVat10">10% — Tiêu chuẩn / Loại trừ Phụ lục I–II &amp; hàng chịu TTĐB</option>
+              <option value="essential_5" data-text="optVat5">5% — Hàng thiết yếu (Luật GTGT 48/2024 Đ.9.2)</option>
+              <option value="non_taxable_art5" data-text="optVatArt5">0% — Không chịu thuế GTGT (Luật 48/2024 Đ.5)</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="sub-section">
+          <summary data-text="advancedSectionTitle">Ghi chú phạm vi &amp; quy ước làm tròn 2026</summary>
+          <p class="note-copy" data-text="advancedNoteBody"></p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <strong id="helpDialogTitle" data-text="helpTitle">Trợ giúp, Nguồn pháp lý &amp; Lưu trữ</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">Đóng</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">Lưu dữ liệu trên trình duyệt này</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Xóa dữ liệu đã lưu</button>
+      </div>
+      <h3 data-text="sourcesTitle">Nguồn văn bản gốc 2026 &amp; lưu ý</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">Cập nhật &amp; Bản ngoại tuyến</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Kiểm tra cập nhật</button>
+      <p data-text="browserUpdates">Ứng dụng tự động lưu bộ nhớ đệm để dùng ngoại tuyến.</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="vn-import-parcel-offline.html" data-text="offlineLink">Tải tệp HTML ngoại tuyến</a>
+      <p data-text="downloadHelp">Bản đơn tệp ngoại tuyến có CSP SHA-256 (không cần mạng).</p>
+      <div id="versions" hidden>
+        <p id="versionNotice"></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/">All versions</a>
+      </div>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=vn-import-parcel" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Hoàn tác</button>
+  </div>
+</body>
+</html>
