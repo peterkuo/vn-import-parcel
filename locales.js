@@ -112,7 +112,8 @@ const messages = {
     toastSavedClear: 'Đã xóa dữ liệu đã lưu.',
     toastSaveFailed: 'Không thể lưu cục bộ (bộ nhớ đầy hoặc bị chặn).',
     toastQuotaFail: 'Không thể bật lưu cục bộ (bộ nhớ đầy hoặc bị chặn).',
-    toastClearFailed: 'Không thể xóa toàn bộ khóa lưu trữ trên trình duyệt.'
+    toastClearFailed: 'Không thể xóa toàn bộ khóa lưu trữ trên trình duyệt.',
+    author: "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút."
   },
   en: {
     appTitle: 'Vietnam Parcel Import Duty & VAT',
@@ -225,7 +226,8 @@ const messages = {
     toastSavedClear: 'Saved browser data cleared.',
     toastSaveFailed: 'Could not save locally (storage full or blocked).',
     toastQuotaFail: 'Could not enable local saving (storage full or blocked).',
-    toastClearFailed: 'Could not clear all saved keys in this browser.'
+    toastClearFailed: 'Could not clear all saved keys in this browser.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 

@@ -10,7 +10,7 @@
   <meta property="og:title" content="Tính Thuế Nhập Khẩu &amp; GTGT Bưu Gửi Việt Nam (2026)">
   <meta property="og:description" content="Exact BigInt VND calculator for 2026 Vietnam express/postal &amp; general-import duty exemptions (Art. 29), SCT, 8%/10%/5%/Art.5 VAT, and customs declaration fees.">
   <title>Thuế Nhập Khẩu &amp; GTGT Bưu Gửi Việt Nam (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yh7KFCRuR/r3s2iHEBYLh+rMrixnOxNyskItk1yRPDE=' 'sha256-w3ap0YprHvTfTVpOX/G7UOnuh82OZ0UbaF+mMSsGOK0=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-22TxYWYQ+tlyASzTYOOf8IDABfvvXkvLbJk8b1C1P/w=' 'sha256-7+vJ3FtMqT4YUElEms0B5EDa3vIjBDMbNOFbSneIaew=' 'sha256-vV6xjc80qJWts8PgQPj6nMsEfMphV91z1DEFfi2Gw7s='; style-src 'sha256-71vaeS4R6hCtHLXFdDymFVsIjkjX/4PArQ3qROVBIJg='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-lq90ukuYxr0buTxPCF9tCO/ky8CMTxSNFB/WVfNDRyw=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-22TxYWYQ+tlyASzTYOOf8IDABfvvXkvLbJk8b1C1P/w=' 'sha256-7+vJ3FtMqT4YUElEms0B5EDa3vIjBDMbNOFbSneIaew=' 'sha256-vV6xjc80qJWts8PgQPj6nMsEfMphV91z1DEFfi2Gw7s='; style-src 'sha256-71vaeS4R6hCtHLXFdDymFVsIjkjX/4PArQ3qROVBIJg='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -818,6 +818,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">Nguồn văn bản gốc 2026 &amp; lưu ý</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
         <span>·</span>
@@ -853,7 +854,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Hoàn tác</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -970,7 +971,8 @@ const messages = {
     toastSavedClear: 'Đã xóa dữ liệu đã lưu.',
     toastSaveFailed: 'Không thể lưu cục bộ (bộ nhớ đầy hoặc bị chặn).',
     toastQuotaFail: 'Không thể bật lưu cục bộ (bộ nhớ đầy hoặc bị chặn).',
-    toastClearFailed: 'Không thể xóa toàn bộ khóa lưu trữ trên trình duyệt.'
+    toastClearFailed: 'Không thể xóa toàn bộ khóa lưu trữ trên trình duyệt.',
+    author: "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút."
   },
   en: {
     appTitle: 'Vietnam Parcel Import Duty & VAT',
@@ -1083,7 +1085,8 @@ const messages = {
     toastSavedClear: 'Saved browser data cleared.',
     toastSaveFailed: 'Could not save locally (storage full or blocked).',
     toastQuotaFail: 'Could not enable local saving (storage full or blocked).',
-    toastClearFailed: 'Could not clear all saved keys in this browser.'
+    toastClearFailed: 'Could not clear all saved keys in this browser.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
