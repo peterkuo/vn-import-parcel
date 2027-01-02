@@ -603,3 +603,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .about-footer { border-top: 1px solid var(--line, #d6d5c9); margin-top: 1rem; padding-top: .85rem; font-size: .9rem; }
 .about-footer .footer-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: .45rem; }
 .about-footer .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+
+.share-result-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-result-bar button { min-height: 44px; padding: .45rem .9rem; }
