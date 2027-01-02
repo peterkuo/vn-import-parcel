@@ -599,3 +599,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .card { width: 100%; border: 1px solid #ccc; margin-bottom: 12px; page-break-inside: avoid; }
   [data-panel="result"], [data-panel="input"], [data-panel="detail"] { display: block !important; }
 }
+
+.about-footer { border-top: 1px solid var(--line, #d6d5c9); margin-top: 1rem; padding-top: .85rem; font-size: .9rem; }
+.about-footer .footer-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: .45rem; }
+.about-footer .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
